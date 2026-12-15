@@ -2,8 +2,8 @@
     "meta": {
         "title": "K-pop Seoul Map",
         "subtitle": "Discover BTS & K-pop spots in Seoul!",
-        "totalPlaces": 75,
-        "lastUpdated": "2026-03-31",
+        "totalPlaces": 76,
+        "lastUpdated": "2026-12-15",
         "credit": "@bomnalcafe"
     },
     "places": [
@@ -1284,6 +1284,23 @@
             "lng": 126.9345,
             "naver": "https://naver.me/FvZ1LQMZ",
             "youtube": "https://www.youtube.com/watch?v=om6HdemgTKQ"
+        },
+        {
+            "id": 81,
+            "name_kr": "이태원데판",
+            "name_en": "Itaewon Depan",
+            "desc_en": "Japanese teppanyaki restaurant in Itaewon that Jungkook visited. Highly rated for iron-plate dishes and sous vide cooking.",
+            "desc_kr": "정국이 다녀간 이태원 철판 일식 맛집. 셰프가 눈앞에서 조리하는 철판 요리 전문점",
+            "member": "Jungkook",
+            "area": "yongsan",
+            "category": "food",
+            "icon": "chopsticks",
+            "signed": false,
+            "address_kr": "서울특별시 용산구 이태원로27가길 5",
+            "address_en": "5 Itaewon-ro 27ga-gil, Yongsan-gu",
+            "lat": 37.5349,
+            "lng": 126.995,
+            "naver": ""
         }
     ]
 }
