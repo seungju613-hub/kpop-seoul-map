@@ -2,7 +2,7 @@
   "meta": {
     "title": "K-pop Seoul Map",
     "subtitle": "Discover BTS & K-pop spots in Seoul!",
-    "totalPlaces": 79,
+    "totalPlaces": 81,
     "lastUpdated": "2026-12-16",
     "credit": "@bomnalcafe"
   },
@@ -1351,6 +1351,40 @@
       "address_en": "1F–2F, 16 Bongeunsa-ro 2-gil, Gangnam-gu",
       "lat": 37.5036,
       "lng": 127.0256,
+      "naver": ""
+    },
+    {
+      "id": 85,
+      "name_kr": "와일드덕칸틴",
+      "name_en": "Wild Duck Canteen",
+      "desc_en": "Cozy wine bistro in Haebangchon where V had the tomato spaghetti and roasted baby potatoes.",
+      "desc_kr": "뷔가 다녀간 해방촌 와인 비스트로. 토마토 스파게티와 알감자를 먹음",
+      "member": "V",
+      "area": "yongsan",
+      "category": "food",
+      "icon": "bowl",
+      "signed": false,
+      "address_kr": "서울 용산구 신흥로 33 1층",
+      "address_en": "1F, 33 Sinheung-ro, Yongsan-gu",
+      "lat": 37.5415,
+      "lng": 126.987,
+      "naver": ""
+    },
+    {
+      "id": 86,
+      "name_kr": "이삭토스트 양재역점",
+      "name_en": "Isaac Toast Yangjae Station",
+      "desc_en": "Isaac Toast near Yangjae Station where V ordered the Bacon Best set with French brioche, butter-garlic potato pops and a Ham Cheese Potato toast.",
+      "desc_kr": "뷔가 다녀간 이삭토스트 양재역점. 베이컨 베스트 세트(프렌치 브리오슈 변경)와 햄치즈 포테이토 토스트",
+      "member": "V",
+      "area": "gangnam",
+      "category": "food",
+      "icon": "bowl",
+      "signed": false,
+      "address_kr": "서울특별시 강남구 남부순환로361길 7, 1층 101호",
+      "address_en": "1F #101, 7 Nambusunhwan-ro 361-gil, Gangnam-gu",
+      "lat": 37.4856,
+      "lng": 127.0373,
       "naver": ""
     }
   ]
