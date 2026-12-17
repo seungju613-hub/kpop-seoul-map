@@ -547,12 +547,19 @@ function showMapInfo(p) {
 function closeMapInfo() {
   document.getElementById('map-info-bar').classList.remove('show');
 }
+function tripHotelUrl(p){
+  const n=String(p.name_en||'').replace(/[|*]/g,' ');
+  const sv=`13|0*13*${p.lat}|${p.lng}|${n}|0|1*1`;
+  const e=encodeURIComponent;
+  return `https://www.trip.com/hotels/list?cityId=274&countryId=42&cityName=Seoul&destName=${e(n)}&searchWord=${e(n)}&searchType=LM&optionId=0&searchValue=${e(sv)}&crn=1&adult=2&Allianceid=11757159&SID=338662304&trip_sub1=${e('map-'+(PLACE_PAGES[p.id]||p.id))}&trip_sub3=D22305908`;
+}
 const PLACE_PAGES = {1:'hybe-building',2:'hybe-back-gate-cafe-street',3:'bomnal-cafe',4:'itaewon-hwaro',5:'superstar-tteokbokki',6:'national-museum-of-korea',7:'yongsan-ipark-mall',8:'daepo-makchang',9:'nodeul-island',10:'namsan-seoul-tower',11:'chompi',12:'yoojung-sikdang',13:'old-bighit-building',14:'hakdong-park',15:'gallery-cafe-hyuga',16:'gilmok-cheongdam',17:'yeongcheon-yeonghwa',18:'choshim-hanwoo',19:'homsuki-hakdong',20:'mmca-seoul',21:'kukje-gallery',22:'samcheongdong-hotteok',23:'gwanghwamun-square',24:'gyeongbokgung',25:'ddp',26:'geumdwaeji-sikdang',28:'seoul-forest',29:'yongma-land',30:'seoul-wave-art-center',31:'culture-station',32:'yeouido-hangang-park',33:'ttukseom-hangang-park',34:'lotte-world-tower',35:'cafe-far-ben',36:'sutjang',37:'dionis',38:'jeongdeunjip',39:'uhyangwoo',40:'dallae-haejang',42:'dosan-butcher-shop',43:'yeongdonggyo-cheongdam',44:'gyeongseong-lamb-skewers',45:'hwangso-gopchang',46:'ansik-restaurant',47:'yeonnam-hwaro',48:'mapo-salt-bbq',50:'jeokto-yongsan',51:'yasunoya',52:'yanggopchang-jeonguk',53:'hannam-gamjatang',54:'singsing-raw-fish',56:'ganggane-bindaetteok',57:'matjjang-tteokbokki',58:'wooing-jewelry',59:'ichon-dong-somun',60:'what-a-bread',61:'akiya-ramen',62:'cafe-biscuit-floor',63:'kibo-edamame',64:'garam-coffee',65:'shillim-sundae-bokkeum',66:'andong-jip-chungmuro',68:'donga-naengmyeon',69:'andong-jjimdak',70:'hannam-bugeotguk',71:'nemo-jip-hannam',72:'yongmun-jip-majang',73:'yaksu-samgyetang',74:'mosu-seoul',75:'hannam-tatsu',76:'hwayeon-sanjang',77:'sake-bar-code',78:'leeum-museum',79:'insa-art-center',80:'swiss-grand-hotel',81:'itaewon-depan',82:'haobin',83:'hamgyeongdo-sundae',84:'bada-haejangjip',85:'wild-duck-canteen',86:'isaac-toast-yangjae'};
 function openDetail(id) {
   if(PLACE_PAGES[id]){window.location.href='/place/'+PLACE_PAGES[id];return;}
   const p = places.find(x=>x.id===id);
   if (!p) return;
   const c = COLORS[p.category]||COLORS.kpop;
+  const hotelLink = (p.lat&&p.lng) ? `<a href="${tripHotelUrl(p)}" target="_blank" rel="sponsored noopener" onclick="if(typeof gtag==='function')gtag('event','affiliate_click',{partner:'trip.com',type:'hotel',place:'map-${PLACE_PAGES[p.id]||p.id}'})" style="display:block;margin-top:8px;padding:12px;border-radius:10px;background:#287DFA;text-align:center;font-size:13px;font-weight:700;color:#fff;text-decoration:none">🏨 Hotels near here on Trip.com →</a><div style="font-size:10px;color:var(--text3);text-align:center;margin-top:4px">Affiliate link · supports this fan-made site</div>` : '';
   const placeLink = PLACE_PAGES[p.id] ? `<a href="/place/${PLACE_PAGES[p.id]}" style="display:block;margin-top:10px;padding:12px;border-radius:10px;background:linear-gradient(135deg,#EDE5FF,#F8E8F0);text-align:center;font-size:13px;font-weight:700;color:#7C3AED;text-decoration:none;border:1px solid #D8B4FE">📖 Read more about this place →</a>` : '';
   document.getElementById('detail-sheet').innerHTML = `
     <div class="detail-handle"></div>
@@ -592,6 +599,7 @@ function openDetail(id) {
         Share
       </button>
       ${placeLink}
+      ${hotelLink}
     </div>`;
   document.getElementById('detail-overlay').classList.add('show');
   document.body.style.overflow = 'hidden';
