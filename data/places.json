@@ -2,8 +2,8 @@
   "meta": {
     "title": "K-pop Seoul Map",
     "subtitle": "Discover BTS & K-pop spots in Seoul!",
-    "totalPlaces": 81,
-    "lastUpdated": "2026-12-16",
+    "totalPlaces": 82,
+    "lastUpdated": "2026-12-17",
     "credit": "@bomnalcafe"
   },
   "places": [
@@ -1385,6 +1385,23 @@
       "address_en": "1F #101, 7 Nambusunhwan-ro 361-gil, Gangnam-gu",
       "lat": 37.4856,
       "lng": 127.0373,
+      "naver": ""
+    },
+    {
+      "id": 87,
+      "name_kr": "환기미술관",
+      "name_en": "Whanki Museum",
+      "desc_en": "Museum dedicated to Kim Whanki, the pioneer of Korean abstract art, tucked into the hills of Buam-dong. RM, a devoted fan and collector of Kim Whanki, has visited.",
+      "desc_kr": "RM이 다녀간 부암동 환기미술관. 한국 추상미술의 선구자 김환기의 작품을 모은 미술관",
+      "member": "RM",
+      "area": "jongno",
+      "category": "culture",
+      "icon": "gallery",
+      "signed": false,
+      "address_kr": "서울 종로구 자하문로40길 63",
+      "address_en": "63 Jahamun-ro 40-gil, Jongno-gu",
+      "lat": 37.5941,
+      "lng": 126.9661,
       "naver": ""
     }
   ]
