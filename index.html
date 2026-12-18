@@ -541,6 +541,7 @@ function showMapInfo(p) {
 function closeMapInfo() {
   document.getElementById('map-info-bar').classList.remove('show');
 }
+const CATCHTABLE_SHOPS = {17:'ycyh_cd',26:'Goldpig',36:'sootjang',39:'woohyangwoo',42:'dosanjeongyuk',46:'ansic',47:'sam045',48:'wonjomapo_gangnam',50:'jukto',51:'yasunoya',53:'24_gamja_hannam',61:'akiyaramen',71:'Hannam',75:'tatsu1',76:'hwayeonsanjang',77:'sakebarcode',82:'theambassador_haobin',84:'badahaejangzip',60:'whatabreadys',4:'hwaroItaewo',74:'tempmosuseoul'};
 function tripHotelUrl(p){
   const n=String(p.name_en||'').replace(/[|*]/g,' ');
   const sv=`13|0*13*${p.lat}|${p.lng}|${n}|0|1*1`;
@@ -553,6 +554,7 @@ function openDetail(id) {
   const p = places.find(x=>x.id===id);
   if (!p) return;
   const c = COLORS[p.category]||COLORS.kpop;
+  const ctLink = CATCHTABLE_SHOPS[p.id] ? `<a href="https://app.catchtable.co.kr/ct/shop/${CATCHTABLE_SHOPS[p.id]}?affiliate_partner=MP-WDWK&affiliate_shop=${CATCHTABLE_SHOPS[p.id]}" target="_blank" rel="sponsored noopener" onclick="if(typeof gtag==='function')gtag('event','affiliate_click',{partner:'catchtable',type:'restaurant',place:'map-${PLACE_PAGES[p.id]||p.id}'})" style="display:block;margin-top:8px;padding:12px;border-radius:10px;background:#FF4F12;text-align:center;font-size:13px;font-weight:700;color:#fff;text-decoration:none">🍽️ Book a table on CatchTable →</a><div style="font-size:10px;color:var(--text3);text-align:center;margin-top:4px">#Ad · Affiliate link</div>` : '';
   const hotelLink = (p.lat&&p.lng) ? `<a href="${tripHotelUrl(p)}" target="_blank" rel="sponsored noopener" onclick="if(typeof gtag==='function')gtag('event','affiliate_click',{partner:'trip.com',type:'hotel',place:'map-${PLACE_PAGES[p.id]||p.id}'})" style="display:block;margin-top:8px;padding:12px;border-radius:10px;background:#287DFA;text-align:center;font-size:13px;font-weight:700;color:#fff;text-decoration:none">🏨 Hotels near here on Trip.com →</a><div style="font-size:10px;color:var(--text3);text-align:center;margin-top:4px">Affiliate link · supports this fan-made site</div>` : '';
   const placeLink = PLACE_PAGES[p.id] ? `<a href="/place/${PLACE_PAGES[p.id]}" style="display:block;margin-top:10px;padding:12px;border-radius:10px;background:linear-gradient(135deg,#EDE5FF,#F8E8F0);text-align:center;font-size:13px;font-weight:700;color:#7C3AED;text-decoration:none;border:1px solid #D8B4FE">📖 Read more about this place →</a>` : '';
   document.getElementById('detail-sheet').innerHTML = `
@@ -593,6 +595,7 @@ function openDetail(id) {
         Share
       </button>
       ${placeLink}
+      ${ctLink}
       ${hotelLink}
     </div>`;
   document.getElementById('detail-overlay').classList.add('show');
